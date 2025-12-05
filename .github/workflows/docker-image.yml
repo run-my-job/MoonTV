@@ -1,18 +1,13 @@
 name: Build & Push Docker image
 
-on:
-  push:
-    branches:
-      - main
-
-# 写入/读取 package 权限，用于推送到 GHCR (ghcr.io)
+on: push
 permissions:
   contents: read
   packages: write
 
 jobs:
   build-and-push:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout source code
@@ -38,6 +33,6 @@ jobs:
           file: ./Dockerfile
           push: true
           platforms: linux/amd64,linux/arm64
-          tags: |
+          tags: |-
             ghcr.io/${{ github.repository_owner }}/moontv:latest
             ghcr.io/${{ github.repository_owner }}/moontv:${{ github.sha }} 

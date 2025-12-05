@@ -6,12 +6,12 @@ permissions:
 on:
   schedule:
     - cron: "0 4 * * *" # At 12PM UTC+8
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   sync_latest_from_upstream:
     name: Sync latest commits from upstream repo
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: ${{ github.event.repository.fork }}
 
     steps:
@@ -31,6 +31,6 @@ jobs:
 
       - name: Sync check
         if: failure()
-        run: |
+        run: |-
           echo "[Error] Due to a change in the workflow file of the upstream repository, GitHub has automatically suspended the scheduled automatic update. You need to manually sync your fork."
           exit 1
